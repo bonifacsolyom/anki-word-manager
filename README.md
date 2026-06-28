@@ -22,9 +22,10 @@ A React application that helps you learn German vocabulary by integrating with A
    ```bash
    npm install
    ```
-3. Create a `.env` file in the root directory with your Gemini API key:
+3. Create a `.env` file in the root directory with your Gemini API key
+   (the `REACT_APP_` prefix is required by Create React App):
    ```bash
-   GEMINI_API_KEY=your_key_here
+   REACT_APP_GEMINI_API_KEY=your_key_here
    ```
 4. Make sure Anki is running and AnkiConnect is properly installed
 5. Start the development server:
