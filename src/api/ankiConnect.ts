@@ -1,5 +1,5 @@
 import axios from "axios";
-import { WordData } from "./openAI";
+import { WordData } from "./gemini";
 
 const ANKI_CONNECT_URL = "http://localhost:8765";
 

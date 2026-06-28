@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const OPENAI_API_URL = "https://api.openai.com/v1/chat/completions";
+const GEMINI_MODEL = "gemini-3.1-flash-lite";
+const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
 export interface WordData {
 	germanWord: string;
@@ -12,9 +13,9 @@ export const fetchWordData = async (
 	word: string,
 	instructions?: string
 ): Promise<WordData | null> => {
-	const apiKey = process.env.OPENAI_API_KEY;
+	const apiKey = process.env.REACT_APP_GEMINI_API_KEY;
 	if (!apiKey) {
-		console.error("OpenAI API key is not set.");
+		console.error("Gemini API key is not set.");
 		return null;
 	}
 
@@ -36,45 +37,65 @@ Format your response in JSON as follows:
 
 	try {
 		const response = await axios.post(
-			OPENAI_API_URL,
+			GEMINI_API_URL,
 			{
-				model: "gpt-4o-mini",
-				messages: [{ role: "user", content: prompt }],
-				response_format: { type: "json_object" },
-				max_tokens: 150,
+				contents: [
+					{
+						role: "user",
+						parts: [{ text: prompt }],
+					},
+				],
+				generationConfig: {
+					responseMimeType: "application/json",
+					responseSchema: {
+						type: "object",
+						properties: {
+							germanWord: { type: "string" },
+							englishTranslation: { type: "string" },
+							exampleSentence: { type: "string" },
+						},
+						required: [
+							"germanWord",
+							"englishTranslation",
+							"exampleSentence",
+						],
+					},
+					maxOutputTokens: 150,
+				},
 			},
 			{
 				headers: {
 					"Content-Type": "application/json",
-					Authorization: `Bearer ${apiKey}`,
+					"x-goog-api-key": apiKey,
 				},
 			}
 		);
 
-		if (!response.data?.choices?.[0]?.message?.content) {
+		const content =
+			response.data?.candidates?.[0]?.content?.parts?.[0]?.text;
+		if (!content) {
 			console.error(
-				"Unexpected OpenAI API response format:",
+				"Unexpected Gemini API response format:",
 				response.data
 			);
 			return null;
 		}
 
-		const content = response.data.choices[0].message.content;
 		try {
 			const wordData: WordData = JSON.parse(content);
 			return wordData;
 		} catch (parseError) {
-			console.error("Error parsing OpenAI response:", parseError);
+			console.error("Error parsing Gemini response:", parseError);
 			return null;
 		}
 	} catch (error) {
 		if (axios.isAxiosError(error)) {
 			console.error(
-				"OpenAI API request failed:",
+				"Gemini API request failed:",
 				error.response?.data || error.message
 			);
 		} else {
-			console.error("Error fetching data from OpenAI API:", error);
+			console.error("Error fetching data from Gemini API:", error);
 		}
 		return null;
 	}

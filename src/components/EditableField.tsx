@@ -1,6 +1,6 @@
 import React from 'react';
 import AddWordFormStyles from './AddWordFormStyles';
-import { WordData } from '../api/openAI';
+import { WordData } from '../api/gemini';
 
 interface EditableFieldProps {
     word: WordData & { noteId?: number };
