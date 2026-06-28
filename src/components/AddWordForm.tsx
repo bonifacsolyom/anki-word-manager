@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { getDecks, createDeck, addNote, getNotes, updateNote, deleteNote } from '../api/ankiConnect';
-import { fetchWordData, WordData } from '../api/openAI';
+import { fetchWordData, WordData } from '../api/gemini';
 import WordList from './WordList';
 import AddWordFormStyles from './AddWordFormStyles';
 
@@ -45,10 +45,10 @@ const AddWordForm: React.FC = () => {
             return;
         }
 
-        setStatus('Daten von OpenAI abrufen...');
+        setStatus('Daten von Gemini abrufen...');
         const wordData: WordData | null = await fetchWordData(wordInput.trim());
         if (!wordData) {
-            setStatus('Fehler beim Abrufen der Daten von OpenAI.');
+            setStatus('Fehler beim Abrufen der Daten von Gemini.');
             return;
         }
 
@@ -85,10 +85,10 @@ const AddWordForm: React.FC = () => {
         console.log('Starting regeneration for word:', word);
         console.log('Instructions:', instructions);
 
-        setStatus('Regeneriere Wort mit OpenAI...');
+        setStatus('Regeneriere Wort mit Gemini...');
         try {
             const newWordData = await fetchWordData(word.germanWord, instructions);
-            console.log('Received new word data from OpenAI:', newWordData);
+            console.log('Received new word data from Gemini:', newWordData);
             
             if (newWordData) {
                 console.log('Attempting to update note with ID:', word.noteId);
@@ -117,8 +117,8 @@ const AddWordForm: React.FC = () => {
                     setStatus('Fehler beim Aktualisieren der Notiz in Anki.');
                 }
             } else {
-                console.error('Failed to get new word data from OpenAI');
-                setStatus('Fehler beim Abrufen der Daten von OpenAI.');
+                console.error('Failed to get new word data from Gemini');
+                setStatus('Fehler beim Abrufen der Daten von Gemini.');
             }
         } catch (error) {
             console.error('Error during regeneration:', error);

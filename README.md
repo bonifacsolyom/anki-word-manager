@@ -1,6 +1,6 @@
 # Anki Word Manager
 
-A React application that helps you learn German vocabulary by integrating with Anki. It automatically generates English translations and example sentences for German words using OpenAI's GPT-4.
+A React application that helps you learn German vocabulary by integrating with Anki. It automatically generates English translations and example sentences for German words using Google's Gemini 3.1 Flash Lite model.
 
 ## Features
 
@@ -13,7 +13,7 @@ A React application that helps you learn German vocabulary by integrating with A
 
 - Node.js and npm
 - Anki with [AnkiConnect](https://ankiweb.net/shared/info/2055492159) add-on installed
-- An OpenAI API key
+- A Gemini API key (from [Google AI Studio](https://aistudio.google.com/apikey))
 
 ## Setup
 
@@ -22,9 +22,9 @@ A React application that helps you learn German vocabulary by integrating with A
    ```bash
    npm install
    ```
-3. Create a `.env` file in the root directory with your OpenAI API key:
+3. Create a `.env` file in the root directory with your Gemini API key:
    ```bash
-   OPENAI_API_KEY=your_key_here
+   GEMINI_API_KEY=your_key_here
    ```
 4. Make sure Anki is running and AnkiConnect is properly installed
 5. Start the development server:
@@ -44,7 +44,7 @@ A React application that helps you learn German vocabulary by integrating with A
 
 Built with:
 - React + TypeScript
-- OpenAI API
+- Google Gemini API
 - AnkiConnect
 
 ## License

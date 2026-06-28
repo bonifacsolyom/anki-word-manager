@@ -1,7 +1,7 @@
 import React from 'react';
 import RegeneratePopup from './RegeneratePopup';
 import AddWordFormStyles from './AddWordFormStyles';
-import { WordData } from '../api/openAI';
+import { WordData } from '../api/gemini';
 
 interface WordListProps {
     addedWords: (WordData & { noteId?: number })[];
